@@ -1,0 +1,731 @@
+/* 1. Reels Page Layout */
+
+.page-reels {
+    overflow-x: hidden;
+}
+
+.page-reels #main {
+    margin-top: var(--header-height);
+    margin-left: var(--sidebar-width);
+    min-height: calc(100vh - var(--header-height));
+    padding: 1rem 2rem 2rem;
+}
+
+.reels-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 34rem) minmax(20rem, 30rem);
+    justify-content: center;
+    align-items: start;
+    gap: 2rem;
+    max-width: 72rem;
+    margin: 0 auto;
+}
+
+
+/* 2. Reels Column */
+
+.reels-main {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    min-width: 0;
+    height: calc(100vh - var(--header-height) - 2rem);
+}
+
+
+/* 3. Feed Tabs */
+
+.reels-tabs {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 1rem;
+    min-height: 3.5rem;
+    padding: 0 0.5rem;
+    background: var(--ink);
+}
+
+.reels-tabs .tab {
+    flex: 1;
+    padding: 0.75rem 0.5rem;
+    border: 0;
+    border-bottom: 0.125rem solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--text-2);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.reels-tabs .tab:hover {
+    border-bottom-color: transparent;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+}
+
+.reels-tabs .tab.active {
+    border-bottom-color: var(--primary);
+    background: transparent;
+    color: var(--text);
+}
+
+a.reel__who {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* 4. Page Status */
+
+#page-status {
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-sm);
+    color: var(--text-2);
+}
+
+#page-status:empty {
+    display: none;
+}
+
+
+/* 5. Scrollable Reels Feed */
+
+.reel-feed {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 1.5rem;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: auto;
+    scroll-snap-type: y mandatory;
+    padding: 0.5rem 0.5rem 1.5rem 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+}
+
+.reel-feed::-webkit-scrollbar {
+    width: 0.35rem;
+}
+
+.reel-feed::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 2rem;
+}
+
+
+/* 6. Reel Card */
+
+.reel {
+    position: relative;
+    width: min(100%, 29rem);
+    aspect-ratio: 512 / 883;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--surface);
+    isolation: isolate;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+.reel .thumb {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+}
+
+.reel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        rgba(9, 10, 15, 0.05) 35%,
+        rgba(9, 10, 15, 0.9) 100%
+    );
+}
+
+/* 7. Reel Video Player */
+
+.reel__player {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.reel__player iframe {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+
+/* 8. Reel Duration */
+
+.reel__time {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 4;
+    padding: 0.25rem 0.625rem;
+    border-radius: 6.25rem;
+    background: rgba(9, 10, 15, 0.7);
+    color: var(--text);
+    font-size: var(--text-xs);
+}
+
+
+/* 9. Reel Action Rail */
+
+.reel__rail {
+    position: absolute;
+    right: 1rem;
+    bottom: 1.25rem;
+    z-index: 4;
+    display: grid;
+    justify-items: center;
+    gap: 0.85rem;
+}
+
+.rail-btn {
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.rail-btn > span:first-child {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: rgba(26, 27, 33, 0.8);
+}
+
+.rail-btn .icon {
+    width: 1.35rem;
+    height: 1.35rem;
+}
+
+.rail-btn .is-on {
+    color: var(--primary);
+    fill: var(--primary);
+}
+
+.rail-follow {
+    position: relative;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.rail-follow .avatar {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0.125rem solid var(--primary);
+}
+
+.rail-follow .plus {
+    position: absolute;
+    right: -0.15rem;
+    bottom: -0.15rem;
+    display: grid;
+    place-items: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--ink);
+}
+
+.rail-follow .plus .icon {
+    width: 0.75rem;
+    height: 0.75rem;
+    stroke-width: 3;
+}
+
+.rail-follow .plus[hidden] {
+    display: none;
+}
+
+
+/* 10. Reel Information */
+
+.reel__info {
+    position: absolute;
+    left: 1.25rem;
+    right: 5rem;
+    bottom: 1.25rem;
+    z-index: 4;
+    display: grid;
+    gap: 0.45rem;
+    color: var(--text);
+}
+
+.reel__who {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0;
+    font-weight: 600;
+}
+
+.reel__who small {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--secondary);
+    font-size: var(--text-xs);
+    font-weight: 500;
+}
+
+.reel__who .verified {
+    width: 0.9rem;
+    height: 0.9rem;
+    vertical-align: middle;
+}
+
+.reel__title {
+    margin: 0;
+    font-family: var(--font-title);
+    font-size: var(--text-xl);
+    font-weight: 600;
+}
+
+.reel__caption,
+.reel__tags,
+.reel__audio {
+    margin: 0;
+    font-size: var(--text-sm);
+}
+
+.reel__caption {
+    color: var(--text-3);
+}
+
+.reel__tags {
+    color: var(--primary);
+}
+
+.reel__audio {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-3);
+}
+
+.reel__audio .icon {
+    flex-shrink: 0;
+}
+
+
+/* 11. Reel Progress */
+
+.progress {
+    margin-top: 0.35rem;
+}
+
+.progress__bar {
+    height: 0.25rem;
+    overflow: hidden;
+    border-radius: 6.25rem;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.progress__bar span {
+    display: block;
+    width: 38%;
+    height: 100%;
+    background: var(--primary);
+}
+
+.progress__time {
+    display: flex;
+    justify-content: space-between;
+    margin: 0.25rem 0 0;
+    color: var(--text-3);
+    font-size: var(--text-xs);
+}
+
+
+/* 12. Empty Feed */
+
+.feed-empty {
+    width: 100%;
+    padding: 2rem 1rem;
+    color: var(--text-2);
+    text-align: center;
+}
+
+
+/* 13. Comments Panel */
+
+.comments-panel {
+    position: sticky;
+    top: calc(var(--header-height) + 1rem);
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+    width: 100%;
+    height: calc(100vh - var(--header-height) - 2rem);
+    min-height: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.comments-panel__head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+    padding: 1.25rem 1rem;
+    border-bottom: 0.0625rem solid var(--line);
+}
+
+.comments-panel__head h2 {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--text-xl);
+    font-weight: 600;
+}
+
+.comments-panel__head > div {
+    min-width: 0;
+    flex: 1;
+}
+
+.comments-panel__video {
+    margin: 0.25rem 0 0;
+    overflow: hidden;
+    color: var(--text-2);
+    font-size: var(--text-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.count {
+    display: inline-block;
+    margin-left: 0.25rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 6.25rem;
+    background: var(--surface-2);
+    color: var(--text-3);
+    font-size: var(--text-xs);
+    vertical-align: middle;
+}
+
+.comments-panel__head .icon-link {
+    flex-shrink: 0;
+}
+
+.comments-panel__close {
+    display: none;
+}
+
+
+/* 14. Scrollable Comments List */
+
+.comments-panel__list {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    flex: 1;
+    min-height: 0;
+    padding: 1rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+}
+
+.comments-panel__list::-webkit-scrollbar {
+    width: 0.35rem;
+}
+
+.comments-panel__list::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 2rem;
+}
+
+.c-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.c-item > div {
+    min-width: 0;
+    flex: 1;
+}
+
+.c-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0 0 0.35rem;
+    font-size: var(--text-sm);
+}
+
+.c-head time {
+    flex-shrink: 0;
+    color: var(--text-2);
+    font-size: var(--text-xs);
+}
+
+.c-text {
+    margin: 0;
+    color: var(--text-3);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+}
+
+.comments-empty {
+    margin: 0;
+    color: var(--text-2);
+    font-size: var(--text-sm);
+}
+
+.c-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0.5rem 0 0;
+    color: var(--text-2);
+    font-size: var(--text-xs);
+}
+
+.c-actions span {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.c-actions .icon {
+    width: 0.9rem;
+    height: 0.9rem;
+}
+
+
+/* 15. Comment Form */
+
+.comment-compose {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+    padding: 0 1rem 1rem;
+}
+
+.field-pill {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    height: 2.75rem;
+    padding: 0 0.85rem;
+    border: 0.0625rem solid var(--line);
+    border-radius: 6.25rem;
+    background: var(--surface-2);
+}
+
+.field-pill input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+}
+
+.field-pill input::placeholder {
+    color: var(--text-2);
+}
+
+
+/* 16. Mobile Comments Backdrop */
+
+.panel-backdrop {
+    display: none;
+}
+
+
+/* 17. Responsive Layout */
+
+@media (max-width: 48em) {
+    .comments-panel {
+        position: fixed;
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 70;
+        width: 100%;
+        height: min(80vh, 42rem);
+        border-radius: var(--radius) var(--radius) 0 0;
+        transform: translateY(105%);
+        visibility: hidden;
+        transition: transform 0.25s ease, visibility 0.25s ease;
+    }
+
+    .comments-panel.is-open {
+        transform: translateY(0);
+        visibility: visible;
+    }
+
+    .comments-panel__close {
+        display: grid;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        margin-left: auto;
+        border: 0;
+        background: transparent;
+        color: var(--text);
+    }
+
+    .comments-panel__list {
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+    }
+
+    .panel-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 65;
+        background: rgba(6, 7, 10, 0.7);
+    }
+
+    .panel-backdrop.is-open {
+        display: block;
+    }
+
+    .page-reels #main {
+        margin-left: 0;
+        padding: 0.5rem 0.75rem 1rem;
+    }
+
+    .reels-layout {
+        display: block;
+    }
+
+    .reels-main {
+        height: calc(100dvh - var(--header-height) - 0.5rem);
+    }
+
+    .reels-tabs {
+        min-height: 3.25rem;
+        padding: 0;
+    }
+
+    .reel-feed {
+        gap: 1rem;
+        padding: 0.35rem 0 1rem;
+    }
+
+    .reel {
+        width: 100%;
+        max-width: 28rem;
+        height: calc(100dvh - var(--header-height) - 4.5rem);
+        min-height: 28rem;
+        aspect-ratio: auto;
+    }
+
+    .reel__title {
+        font-size: 1.25rem;
+    }
+
+    .reel__info {
+        left: 1rem;
+        right: 4.5rem;
+    }
+
+    .reel__rail {
+        right: 0.75rem;
+    }
+
+    .site-footer {
+        margin-left: 0;
+    }
+}
+
+
+
+
+/* 18. Desktop Reel Layout */
+
+@media (min-width: 64.001em) {
+    .reel-feed {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: stretch;
+        align-content: start;
+    }
+
+    .reel-feed .reel {
+        position: relative;
+        display: block;
+        width: 100%;
+        max-width: none;
+        height: min(75vh, 48rem);
+        min-height: 32rem;
+        aspect-ratio: auto;
+        justify-self: stretch;
+        overflow: hidden;
+        isolation: isolate;
+    }
+
+    .reel-feed .reel .thumb {
+        position: absolute;
+        inset: 0;
+    }
+
+    .reel-feed .reel__player {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+    }
+
+    .reel-feed .reel::after {
+        z-index: 3;
+    }
+
+    .reel-feed .reel__rail,
+    .reel-feed .reel__info {
+        visibility: visible;
+        opacity: 1;
+        z-index: 10;
+    }
+
+    .reel-feed .reel__who,
+    .reel-feed .reel__title,
+    .reel-feed .reel__caption,
+    .reel-feed .rail-btn {
+        color: #ffffff;
+    }
+}

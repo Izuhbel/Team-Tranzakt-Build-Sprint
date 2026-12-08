@@ -1,0 +1,291 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Sign up | Kpako</title>
+
+    <meta name="description" content="Sign up to Kpako: Nigerian comedy movies and reels.">
+
+    <!-- 1. Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- 2. CSS Files -->
+
+    <link rel="stylesheet" href="../Styles/shared.css">
+    <link rel="stylesheet" href="../Styles/sign%20up.css">
+</head>
+
+<body class="page-auth">
+
+    <!-- 3. SVG Icons -->
+
+    <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+        <defs>
+            <symbol id="i-user" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+            </symbol>
+
+            <symbol id="i-mail" viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="m3 7 9 6 9-6"/>
+            </symbol>
+
+            <symbol id="i-lock" viewBox="0 0 24 24">
+                <rect x="5" y="11" width="14" height="10" rx="2"/>
+                <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+            </symbol>
+
+            <symbol id="i-eye" viewBox="0 0 24 24">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </symbol>
+            <symbol id="i-eye-off" viewBox="0 0 24 24">
+                <path d="M3 3l18 18M10.6 5.1A9.7 9.7 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4M6.2 6.7A16.7 16.7 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 4.2-.9M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- 4. Main Signup Section -->
+
+    <main class="auth" id="main">
+
+        <!-- 5. Left Side: Image and Branding -->
+
+        <section class="auth__photo auth__photo--signup" aria-label="Kpako introduction">
+
+            <a class="auth__logo" href="home.html" aria-label="Kpako home">
+               <img src="../images/Kpako Logo.png" alt="Kpako">
+            </a>
+
+            <div class="auth__pitch">
+
+                <span class="auth__badge">Exclusive · Content</span>
+
+                <p class="auth__pitch-title">
+                    Laugh out loud, <span>your way.</span>
+                </p>
+
+                <p class="auth__pitch-text">
+                    Nollywood comedies, stand-up and series.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- 6. Right Side: Signup Form -->
+
+        <section class="auth__form" aria-labelledby="auth-title">
+
+            <p class="auth__switch">
+                Already have an account?
+                <a href="sign%20in.html">Sign in</a>
+            </p>
+
+            <div class="auth__body">
+
+                <h1 id="auth-title">
+                    Join the <span>laughs.</span>
+                </h1>
+
+                <p class="auth__sub">
+                    Feel free. No card needed.
+                </p>
+
+                <!-- 7. Signup Form -->
+
+                <form id="signup-form" class="form" action="home.html" novalidate>
+
+                    <!-- 8. Full Name -->
+
+                    <div class="field">
+
+                        <label for="name">Full name</label>
+
+                        <div class="input">
+                            <svg class="icon icon--sm" aria-hidden="true">
+                                <use href="#i-user"></use>
+                            </svg>
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Enter full name"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+
+                        <p class="field__error" id="name-err" role="alert"></p>
+
+                    </div>
+
+                    <!-- 9. Email -->
+
+                    <div class="field">
+
+                        <label for="email">Email</label>
+
+                        <div class="input">
+                            <svg class="icon icon--sm" aria-hidden="true">
+                                <use href="#i-mail"></use>
+                            </svg>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter email"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+
+                        <p class="field__error" id="email-err" role="alert"></p>
+
+                    </div>
+
+                  <!-- 10. Password -->
+
+                  <div class="field">
+
+                      <label for="password">Password</label>
+
+                      <div class="input">
+                          <svg class="icon icon--sm" aria-hidden="true">
+                              <use href="#i-lock"></use>
+                          </svg>
+
+                          <input
+                              type="password"
+                              id="password"
+                              name="password"
+                              placeholder="Enter password"
+                              autocomplete="new-password"
+                              required
+                          >
+
+                          <button
+                              class="input__toggle"
+                              type="button"
+                              aria-label="Show password"
+                              aria-pressed="false"
+                          >
+                              <svg class="icon icon--sm" aria-hidden="true">
+                                  <use href="#i-eye"></use>
+                              </svg>
+                          </button>
+                      </div>
+
+                      <p class="field__error" id="password-err" role="alert"></p>
+
+                  </div>
+
+                    <!-- 11. Password Strength -->
+
+                    <div class="strength" data-level="3" id="password-strength" aria-live="polite">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                        <b>Good</b>
+
+                    </div>
+
+                    <!-- 12. Confirm Password -->
+
+                    <div class="field">
+
+                        <label for="confirm">Confirm Password</label>
+
+                        <div class="input">
+                            <svg class="icon icon--sm" aria-hidden="true">
+                                <use href="#i-lock"></use>
+                            </svg>
+
+                            <input
+                                type="password"
+                                id="confirm"
+                                name="confirm"
+                                placeholder="Confirm password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                class="input__toggle"
+                                type="button"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                            >
+                                <svg class="icon icon--sm" aria-hidden="true">
+                                    <use href="#i-eye"></use>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <p class="field__error" id="confirm-err" role="alert"></p>
+
+                    </div>
+
+                    <!-- 13. Confirm Password Strength -->
+
+                    <div class="strength" data-level="3" id="confirm-strength" aria-live="polite">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                        <b>Good</b>
+
+                    </div>
+
+                    <!-- 14. Terms and Conditions -->
+
+                    <label class="check">
+
+                        <input type="checkbox" name="terms" required>
+
+                        <span>
+                            I agree to the
+                            <a href="#">Terms and Privacy Policy.</a>
+                        </span>
+
+                    </label>
+
+                    <!-- 15. Submit Button -->
+
+                    <p class="form__status" id="form-status" role="status"></p>
+                  <button class="btn btn--primary btn--block" type="submit">Sign Up</button>
+
+                </form>
+
+                <p class="auth__note">
+                    By continuing you agree to the Terms and Privacy policy.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 16. JavaScript -->
+     
+   <script src="../Javascript/shared.js" defer></script>
+  <script src="../Javascript/sign%20up.js" defer></script>
+
+</body>
+</html>

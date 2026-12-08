@@ -1,0 +1,47 @@
+/* 1. Sign Up Desktop Background */
+
+.auth__photo--signup {
+    background:
+        linear-gradient(
+            0deg,
+            rgba(9, 10, 15, 0.92) 0%,
+            rgba(9, 10, 15, 0.45) 35%,
+            transparent 65%
+        ),
+        url("../images/Sign Up image desktop.png") center / cover no-repeat;
+}
+
+/* 2. Sign Up Mobile Background */
+
+@media (max-width: 48em) {
+
+    .auth__photo--signup {
+        background:
+            linear-gradient(
+                0deg,
+                rgba(9, 10, 15, 0.85),
+                rgba(9, 10, 15, 0.25) 65%,
+                rgba(9, 10, 15, 0.45)
+            ),
+            url("../images/Sign\ up\ image\ mobile.png") center / cover no-repeat;
+    }
+
+}
+
+/* 3. Form Status Messages */
+.form__status {
+    font-size: var(--text-md);
+    text-align: center;
+}
+
+.form__status:empty {
+    display: none;
+}
+
+.form__status[data-type="error"] {
+    color: var(--red);
+}
+
+.form__status[data-type="success"] {
+    color: var(--secondary);
+}

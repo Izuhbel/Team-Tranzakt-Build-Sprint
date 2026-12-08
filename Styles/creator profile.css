@@ -1,0 +1,430 @@
+/* 1. Main Layout */
+
+body.page-profile main {
+    min-height: 100vh;
+    margin-top: var(--header-height);
+    margin-left: var(--sidebar-width);
+    padding: 1.5rem 2rem;
+}
+
+body.page-profile main > section {
+    margin-bottom: 2rem;
+}
+
+/* 2. Creator Profile Card */
+
+.creator-card {
+    overflow: hidden;
+    background: var(--surface);
+    border: 0.0625rem solid var(--line);
+    border-radius: var(--radius);
+}
+
+.creator-banner {
+    height: 13rem;
+    background: linear-gradient(90deg, #192C2B, #2D261E);
+    background-position: center;
+    background-size: cover;
+}
+
+.creator-info {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.5rem;
+    margin: -4rem 2.5rem 0;
+    position: relative;
+}
+
+.creator-picture {
+    width: 7rem;
+    height: 7rem;
+    flex: none;
+    overflow: hidden;
+    border: 0.25rem solid var(--surface);
+    border-radius: 1.25rem;
+    background: var(--primary);
+}
+
+.creator-picture img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.creator-details {
+    padding-bottom: 0.5rem;
+}
+
+.creator-details h1 {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.25rem;
+    font-family: var(--font-title);
+    font-size: var(--text-xl);
+}
+
+.creator-handle {
+    margin-bottom: 0.75rem;
+    color: var(--text-2);
+    font-size: var(--text-sm);
+}
+
+/* 3. Follow Button */
+
+.btn--sm {
+    min-height: 2.5rem;
+    padding: 0.625rem 1.25rem;
+    font-size: var(--text-sm);
+}
+
+#follow-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#follow-btn[aria-pressed="true"] {
+    border: 0.0625rem solid var(--primary);
+    background: transparent;
+    color: var(--primary);
+}
+
+/* 4. Creator Statistics */
+
+.creator-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 1.75rem 2.5rem;
+    text-align: center;
+}
+
+/* The label comes first in the HTML, but the number shows on top */
+
+.creator-stats div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.25rem;
+}
+
+.creator-stats dd {
+    margin: 0;
+    font-family: var(--font-title);
+    font-size: var(--text-xl);
+    font-weight: 700;
+}
+
+.creator-stats div:nth-child(1) dd {
+    color: var(--text);
+}
+
+.creator-stats div:nth-child(2) dd {
+    color: var(--secondary);
+}
+
+.creator-stats div:nth-child(3) dd {
+    color: var(--primary);
+}
+
+.creator-stats dt {
+    color: var(--text-2);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+}
+
+/* 5. Creator Description */
+
+.creator-about {
+    padding: 0 2.5rem 2rem;
+}
+
+.creator-about h2 {
+    margin-bottom: 0.5rem;
+    font-family: var(--font-body);
+    font-size: var(--text-lg);
+    font-weight: 600;
+}
+
+.creator-about p {
+    max-width: 55rem;
+    color: var(--text-2);
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+/* 6. Content Tabs */
+
+.categories {
+    margin-top: 1.5rem;
+}
+
+.categories__label {
+    margin-bottom: 0.75rem;
+
+    color: var(--text-2);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.tabs {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 0.5rem;
+
+    width: 100%;
+}
+
+.tabs--scroll {
+    overflow-x: auto;
+    padding-bottom: 0;
+
+    scrollbar-width: none;
+}
+
+.tabs--scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.tab {
+    position: relative;
+    flex: 1;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+
+    border: 0;
+    border-bottom: 0.125rem solid transparent;
+    border-radius: 0;
+
+    background: transparent;
+    color: var(--text);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+
+.tab:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--primary-50);
+    border-bottom-color: transparent;
+}
+
+.tab.active,
+.tab[aria-selected="true"] {
+    border-bottom-color: var(--primary);
+    background: transparent;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* 7. Video Grid */
+
+.creator-video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.creator-video-card {
+    overflow: hidden;
+    border: 0.0625rem solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.creator-video-card a {
+    display: block;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.creator-video-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--surface-2);
+}
+
+.creator-video-info {
+    padding: 1rem;
+}
+
+.creator-video-info h3 {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+    font-size: var(--text-md);
+    font-weight: 600;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.creator-video-info p {
+    color: var(--text-2);
+    font-size: var(--text-xs);
+}
+
+/* 8. Reels Grid */
+
+.creator-reel-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.creator-reel-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.creator-reel-card a {
+    display: block;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.creator-reel-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    background: var(--surface-2);
+}
+
+.creator-reel-info {
+    padding: 0.75rem;
+}
+
+.creator-reel-info h3 {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-bottom: 0.25rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.creator-reel-info p {
+    color: var(--text-2);
+    font-size: var(--text-xs);
+}
+
+/* 9. Loading and Empty Messages */
+
+.loading-message,
+.empty-message {
+    grid-column: 1 / -1;
+    padding: 2rem 0;
+    color: var(--text-2);
+    text-align: center;
+}
+
+/* 10. Hidden Content */
+
+.creator-content[hidden] {
+    display: none;
+}
+
+/* 11. Responsive Layout */
+
+@media (max-width: 48em) {
+
+    body.page-profile main {
+        margin-left: 0;
+        padding: 1rem;
+    }
+
+    .creator-video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .creator-banner {
+        height: 8rem;
+    }
+
+    .creator-info {
+        align-items: center;
+        gap: 1rem;
+        margin: -2.5rem 1rem 0;
+    }
+
+    .creator-picture {
+        width: 5rem;
+        height: 5rem;
+        border-radius: 1rem;
+    }
+
+    .creator-details h1 {
+        font-size: var(--text-lg);
+    }
+
+    .creator-stats {
+        gap: 0.5rem;
+        padding: 1.5rem 1rem;
+    }
+
+    .creator-about {
+        padding: 0 1rem 1.5rem;
+    }
+
+    .profile-tabs {
+        gap: 0.5rem;
+    }
+
+    .profile-tabs .tab {
+        flex: 1;
+        padding: 0.7rem 0.5rem;
+    }
+
+    .creator-reel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 30em) {
+
+    body.page-profile main {
+        padding: 0.75rem;
+    }
+
+    .creator-info {
+        gap: 0.75rem;
+    }
+
+    .creator-picture {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    .creator-details h1 {
+        font-size: var(--text-md);
+    }
+
+    .creator-handle {
+        font-size: var(--text-xs);
+    }
+
+    .creator-stats dd {
+        font-size: var(--text-lg);
+    }
+
+    .creator-stats dt {
+        font-size: 0.65rem;
+    }
+
+    .creator-video-grid {
+        gap: 0.75rem;
+    }
+
+    .creator-video-info {
+        padding: 0.75rem;
+    }
+}

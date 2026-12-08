@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- 1. Page Settings -->
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Creator Profile | Kpako</title>
+    <meta name="description" content="Explore Nigerian comedy creators on Kpako.">
+
+    <!-- 2. Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- 3. CSS Files -->
+
+    <link rel="stylesheet" href="../Styles/shared.css">
+    <link rel="stylesheet" href="../Styles/creator%20profile.css">
+</head>
+
+<body class="page-profile">
+
+    <!-- 4. SVG Icons -->
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <symbol id="i-home" viewBox="0 0 24 24">
+                <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+            </symbol>
+
+            <symbol id="i-reels" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M10 8.5v7l6-3.5z"/>
+            </symbol>
+
+            <symbol id="i-bookmark" viewBox="0 0 24 24">
+                <path d="M6 3h12v18l-6-4-6 4z"/>
+            </symbol>
+
+            <symbol id="i-following" viewBox="0 0 24 24">
+                <circle cx="9" cy="8" r="3.5"/>
+                <path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/>
+                <circle cx="17" cy="9" r="2.5"/>
+                <path d="M16 14.2c3 0 5.5 2 5.5 5"/>
+            </symbol>
+
+            <symbol id="i-user" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+            </symbol>
+
+            <symbol id="i-logout" viewBox="0 0 24 24">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+            </symbol>
+
+            <symbol id="i-search" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.5-3.5"/>
+            </symbol>
+
+            <symbol id="i-bell" viewBox="0 0 24 24">
+                <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+            </symbol>
+
+            <symbol id="i-menu" viewBox="0 0 24 24">
+                <path d="M4 6h16M4 12h16M4 18h16"/>
+            </symbol>
+
+            <symbol id="i-eye" viewBox="0 0 24 24">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </symbol>
+
+            <symbol id="i-plus" viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14"/>
+            </symbol>
+
+            <symbol id="i-check" viewBox="0 0 24 24">
+                <path d="m5 12 4 4L19 6"/>
+            </symbol>
+
+            <symbol id="i-plus" viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14"></path>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- 5. Skip Link -->
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- 6. Header -->
+
+    <header class="site-header">
+
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+            <svg class="icon" aria-hidden="true">
+                <use href="#i-menu"></use>
+            </svg>
+        </button>
+
+        <form class="search" role="search" action="#">
+            <label class="visually-hidden" for="q">Search</label>
+            <button type="submit" aria-label="Search">
+                <svg class="icon" aria-hidden="true">
+                    <use href="#i-search"></use>
+                </svg>
+            </button>
+            <input id="q" name="q" type="search" placeholder="Search">
+        </form>
+
+         <div class="header-actions">
+
+          <button class="upload-btn" id="upload-trigger" type="button">
+    <svg class="icon" aria-hidden="true">
+        <use href="#i-plus"></use>
+    </svg>
+    <span>Upload</span>
+</button>
+
+<input
+    type="file"
+    id="video-upload"
+    accept="video/*"
+    hidden
+>
+
+            <a
+                class="avatar-link"
+                href="user%20profile.html"
+                aria-label="My profile"
+            >
+                <span class="avatar">A</span>
+            </a>
+
+        </div>
+    </header>
+
+<dialog class="upload-dialog" id="upload-dialog">
+
+    <div class="upload-dialog__content">
+
+        <h2>Upload a video</h2>
+
+        <p id="upload-filename">
+            Preview your selected video.
+        </p>
+
+        <video
+            id="upload-preview"
+            controls
+            playsinline
+            hidden
+        ></video>
+
+        <div class="upload-dialog__actions">
+
+            <button
+                type="button"
+                id="choose-another"
+            >
+                Choose another
+            </button>
+
+            <button
+                type="button"
+                id="close-upload"
+            >
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+
+    <!-- 7. Sidebar -->
+
+    <nav class="sidebar" id="site-nav" aria-label="Main navigation">
+
+        <a class="logo" href="home.html" aria-label="Kpako home">
+            <img src="../images/Kpako%20Logo.png" alt="Kpako">
+        </a>
+
+        <ul>
+            <li>
+                <a href="home.html">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#i-home"></use>
+                    </svg>
+                    <span>Home</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="reels%20feed.html">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#i-reels"></use>
+                    </svg>
+                    <span>Reels</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="following.html">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#i-following"></use>
+                    </svg>
+                    <span>Following</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="user%20profile.html">
+                    <svg class="icon" aria-hidden="true">
+                        <use href="#i-user"></use>
+                    </svg>
+                    <span>My Profile</span>
+                </a>
+            </li>
+        </ul>
+
+        <a class="logout" href="sign%20in.html">
+            <svg class="icon" aria-hidden="true">
+                <use href="#i-logout"></use>
+            </svg>
+            <span>Logout</span>
+        </a>
+
+    </nav>
+
+    <!-- 8. Main Content -->
+
+    <main id="main">
+
+        <!-- 9. Creator Profile -->
+
+        <section class="creator-card" aria-labelledby="creator-name">
+
+            <div class="creator-banner" id="creator-banner"></div>
+
+            <div class="creator-info">
+
+                <div class="creator-picture">
+                    <img id="creator-image" alt="">
+                </div>
+
+                <div class="creator-details">
+
+                    <h1 id="creator-name">Loading creator...</h1>
+
+                    <p id="creator-handle" class="creator-handle"></p>
+
+                    <button class="btn btn--primary btn--sm" id="follow-btn" type="button" aria-pressed="false">
+                        <svg class="icon icon--sm" aria-hidden="true">
+                            <use href="#i-plus"></use>
+                        </svg>
+                        <span>Follow</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- 10. Creator Statistics -->
+
+            <dl class="creator-stats">
+
+                <div>
+                    <dt>Videos</dt>
+                    <dd id="video-count">0</dd>
+                </div>
+
+                <div>
+                    <dt>Subscribers</dt>
+                    <dd id="subscriber-count">0</dd>
+                </div>
+
+                <div>
+                    <dt>Views</dt>
+                    <dd id="view-count">0</dd>
+                </div>
+
+            </dl>
+
+            <!-- 11. Creator Description -->
+
+            <div class="creator-about">
+                <h2>About me</h2>
+                <p id="creator-bio">Loading creator information...</p>
+            </div>
+
+        </section>
+
+        <!-- 12. Content Tabs -->
+
+        <div class="tabs profile-tabs" role="tablist" aria-label="Creator content">
+
+            <button class="tab active" type="button" role="tab" id="tab-home" data-filter="home" aria-selected="true">
+                Home
+            </button>
+
+            <button class="tab" type="button" role="tab" id="tab-videos" data-filter="videos" aria-selected="false">
+                Videos
+            </button>
+
+            <button class="tab" type="button" role="tab" id="tab-reels" data-filter="reels" aria-selected="false">
+                Reels
+            </button>
+
+        </div>
+
+        <!-- 13. Videos -->
+
+        <section class="creator-content" id="videos-section" data-tab="home videos">
+
+            <h2 class="section-title">Videos</h2>
+
+            <div class="creator-video-grid" id="videos-grid">
+                <p class="loading-message">Loading videos...</p>
+            </div>
+
+        </section>
+
+        <!-- 14. Reels -->
+
+        <section class="creator-content" id="reels-section" data-tab="home reels">
+
+            <h2 class="section-title">Reels</h2>
+
+            <div class="creator-reel-grid" id="reels-grid">
+                <p class="loading-message">Loading reels...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+     <!-- 15. Footer -->
+
+    <footer class="site-footer">
+
+        <div class="site-footer__top">
+
+            <div class="site-footer__brand">
+
+                <img src="../images/Kpako%20Logo.png" alt="Kpako">
+
+                <p>
+                    Your go-to platform for Nigerian comedy movies and reels.
+                    Laugh to your heart's content, zero dulling.
+                </p>
+
+                <ul class="socials">
+
+                    <li>
+                        <a href="#" aria-label="Instagram">
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#i-instagram"></use>
+                            </svg>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" aria-label="X">
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#i-x"></use>
+                            </svg>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" aria-label="Facebook">
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#i-facebook"></use>
+                            </svg>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" aria-label="TikTok">
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#i-tiktok"></use>
+                            </svg>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+
+
+            <div class="site-footer__rule" aria-hidden="true"></div>
+
+
+            <!-- 16. Footer Links -->
+
+            <nav class="footer-cols" aria-label="Footer navigation">
+
+                <div>
+                    <h2>Explore</h2>
+
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="reels%20feed.html">Reels</a></li>
+                        <li><a href="#h-trending">Trending Movies</a></li>
+                        <li><a href="#cat-label">Categories</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2>Discover</h2>
+
+                    <ul>
+                        <li><a href="#h-trending">Trending</a></li>
+                        <li><a href="#h-rec">Popular</a></li>
+                        <li><a href="#h-rec">New releases</a></li>
+                        <li><a href="#h-rec">Coming soon</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2>Company</h2>
+
+                    <ul>
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Help center</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2>Legal</h2>
+
+                    <ul>
+                        <li><a href="#">Privacy policy</a></li>
+                        <li><a href="#">Terms of service</a></li>
+                        <li><a href="#">Cookie preference</a></li>
+                    </ul>
+                </div>
+
+            </nav>
+
+        </div>
+
+
+        <!-- 17. Copyright -->
+
+        <p class="site-footer__bottom">
+            &copy; 2026 Kpako. Strictly pure comedy, zero dulling.
+        </p>
+
+    </footer>
+
+    <!-- 18. JavaScript Files -->
+     
+    <script src="../Javascript/config.js" defer></script>
+    <script src="../Javascript/shared.js" defer></script>
+    <script src="../Javascript/youtube.js" defer></script>
+    <script src="../Javascript/creator%20profile.js" defer></script>
+
+</body>
+</html>
