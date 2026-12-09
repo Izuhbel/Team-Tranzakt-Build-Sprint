@@ -26,6 +26,7 @@ var channels = [];
 var chosenTab = "for-you";
 var activeReel = null;
 var playingReel = null;
+var reelSoundEnabled = false;
 
 var followingKey = "kpako_following";
 var commentsKey = "kpako_reel_comments";
@@ -488,16 +489,6 @@ function createReel(video) {
                 ${formatVideoDuration(video.contentDetails.duration)}
             </span>
 
-            <button class="reel__play"
-                type="button"
-                data-action="play"
-                aria-label="Play ${escapeHtml(snippet.title)}">
-
-                <svg class="icon" aria-hidden="true">
-                    <use href="#i-play"></use>
-                </svg>
-            </button>
-
             <div class="reel__rail">
 
                 <!-- 21.1 Like Button -->
@@ -917,7 +908,7 @@ function updateActiveReel() {
 
         /* 31.1 Automatically Play The Active Reel */
 
-        playReel(closestReel, true);
+        playReel(closestReel);
     }
 }
 
@@ -957,12 +948,48 @@ if (panelBackdrop) {
 }
 
 
-/* 34. Play Selected Reel */
+/* 34. Send YouTube Player Command */
 
-function playReel(reelCard, mutedAutoplay) {
+function sendReelPlayerCommand(functionName, argumentsList) {
+    if (!playingReel) {
+        return;
+    }
+
+    var iframe = playingReel.querySelector(".reel__player iframe");
+
+    if (!iframe || !iframe.contentWindow) {
+        return;
+    }
+
+    iframe.contentWindow.postMessage(JSON.stringify({
+        event: "command",
+        func: functionName,
+        args: argumentsList
+    }), "*");
+}
+
+
+/* 34.1 Enable Reel Sound */
+
+function enableReelSound() {
+    if (reelSoundEnabled) {
+        return;
+    }
+
+    reelSoundEnabled = true;
+    sendReelPlayerCommand("unMute", "");
+    sendReelPlayerCommand("setVolume", [100]);
+}
+
+document.addEventListener("touchstart", enableReelSound, { once: true });
+document.addEventListener("click", enableReelSound, { once: true });
+
+
+/* 34.2 Play Selected Reel */
+
+function playReel(reelCard) {
     var videoId = reelCard.dataset.videoId;
     var player = reelCard.querySelector(".reel__player");
-    var playButton = reelCard.querySelector(".reel__play");
 
     if (!player || !videoId) {
         return;
@@ -974,13 +1001,12 @@ function playReel(reelCard, mutedAutoplay) {
 
     var playerParameters = new URLSearchParams({
         autoplay: "1",
+        controls: "0",
+        enablejsapi: "1",
+        mute: reelSoundEnabled ? "0" : "1",
         rel: "0",
         playsinline: "1"
     });
-
-    if (mutedAutoplay && window.matchMedia("(max-width: 48em)").matches) {
-        playerParameters.set("mute", "1");
-    }
 
     player.innerHTML = `
         <iframe
@@ -991,8 +1017,15 @@ function playReel(reelCard, mutedAutoplay) {
         </iframe>
     `;
 
-    if (playButton) {
-        playButton.hidden = true;
+    var iframe = player.querySelector("iframe");
+
+    if (iframe) {
+        iframe.addEventListener("load", function () {
+            if (reelSoundEnabled && playingReel === reelCard) {
+                sendReelPlayerCommand("unMute", "");
+                sendReelPlayerCommand("setVolume", [100]);
+            }
+        });
     }
 }
 
@@ -1005,14 +1038,9 @@ function stopPlayingReel() {
     }
 
     var player = playingReel.querySelector(".reel__player");
-    var playButton = playingReel.querySelector(".reel__play");
 
     if (player) {
         player.innerHTML = "";
-    }
-
-    if (playButton) {
-        playButton.hidden = false;
     }
 
     playingReel = null;
@@ -1038,13 +1066,6 @@ if (reelFeed) {
 
         var videoId = reelCard.dataset.videoId;
         var channelId = reelCard.dataset.channelId;
-
-
-        /* 36.1 Play Reel */
-
-        if (action === "play") {
-            playReel(reelCard);
-        }
 
 
         /* 36.2 Open Comments */
@@ -1255,7 +1276,7 @@ async function startReelsPage() {
             if (requestedReel) {
                 requestedReel.scrollIntoView({ block: "start" });
                 activeReel = findReel(requestedReelId);
-                playReel(requestedReel, true);
+                playReel(requestedReel);
             }
         }
 

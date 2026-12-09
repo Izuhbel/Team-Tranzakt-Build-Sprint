@@ -673,6 +673,16 @@
 
 /* 11. Mobile Layout */
 
+@media (min-width: 56.25em) and (max-width: 72em) {
+    .watch {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .player {
+        min-height: 0;
+    }
+}
+
 @media (max-width: 48em) {
 
     .page-watch #main {

@@ -167,6 +167,7 @@ a.reel__who {
     width: 100%;
     height: 100%;
     border: 0;
+    pointer-events: none;
 }
 
 
@@ -676,6 +677,13 @@ a.reel__who {
 
 
 /* 18. Desktop Reel Layout */
+
+@media (min-width: 56.25em) and (max-width: 75em) {
+    .reels-layout {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 52rem;
+    }
+}
 
 @media (min-width: 64.001em) {
     .reel-feed {
