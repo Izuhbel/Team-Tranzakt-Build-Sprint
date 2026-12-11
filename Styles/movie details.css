@@ -663,15 +663,7 @@
 }
 
 
-/* 10. Footer Layout */
-
-.page-watch .site-footer {
-    width: 100%;
-    margin-left: 0;
-}
-
-
-/* 11. Mobile Layout */
+/* 10. Mobile Layout */
 
 @media (min-width: 56.25em) and (max-width: 72em) {
     .watch {
@@ -747,7 +739,7 @@
 }
 
 
-/* 12. Small Mobile Screens */
+/* 11. Small Mobile Screens */
 
 @media (max-width: 30em) {
 
